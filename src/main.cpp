@@ -1,44 +1,47 @@
 /**
- * OpenXLA CMake Example
+ * OpenXLA CMake Example - Hello World
  *
- * This is a minimal example demonstrating how to use OpenXLA
- * libraries in a CMake-based project.
+ * This demonstrates that OpenXLA headers can be found and
+ * basic XLA types can be used in a CMake project.
  */
 
 #include <iostream>
+#include <vector>
 
-// Uncomment these includes when OpenXLA is properly built and linked
-// #include "xla/client/xla_builder.h"
-// #include "xla/client/client_library.h"
-// #include "xla/literal.h"
-// #include "xla/shape_util.h"
+// Include XLA headers
+#include "xla/shape.h"
+#include "xla/shape_util.h"
+#include "xla/xla_data.pb.h"
 
-int main(int argc, char* argv[]) {
-    std::cout << "OpenXLA CMake Example" << std::endl;
-    std::cout << "=====================" << std::endl;
+int main() {
+    std::cout << "OpenXLA CMake Example - Hello World" << std::endl;
+    std::cout << "====================================" << std::endl;
+    std::cout << std::endl;
 
-    // Example: Using XLA to build a simple computation
-    // This is a placeholder - uncomment when OpenXLA is built
+    // Create a simple XLA shape: a 2x3 matrix of floats
+    xla::Shape matrix_shape = xla::ShapeUtil::MakeShape(xla::F32, {2, 3});
 
-    /*
-    // Create an XLA builder
-    xla::XlaBuilder builder("simple_computation");
+    std::cout << "Created XLA Shape:" << std::endl;
+    std::cout << "  Type: F32 (float32)" << std::endl;
+    std::cout << "  Dimensions: [2, 3]" << std::endl;
+    std::cout << "  Rank: " << matrix_shape.dimensions_size() << std::endl;
+    std::cout << "  Element count: " << xla::ShapeUtil::ElementsIn(matrix_shape) << std::endl;
+    std::cout << std::endl;
 
-    // Build a simple computation: (a + b) * c
-    auto a = xla::Parameter(&builder, 0, xla::ShapeUtil::MakeShape(xla::F32, {}), "a");
-    auto b = xla::Parameter(&builder, 1, xla::ShapeUtil::MakeShape(xla::F32, {}), "b");
-    auto c = xla::Parameter(&builder, 2, xla::ShapeUtil::MakeShape(xla::F32, {}), "c");
+    // Create a scalar shape
+    xla::Shape scalar_shape = xla::ShapeUtil::MakeShape(xla::F64, {});
+    std::cout << "Created Scalar Shape:" << std::endl;
+    std::cout << "  Type: F64 (float64)" << std::endl;
+    std::cout << "  Is scalar: " << (xla::ShapeUtil::IsScalar(scalar_shape) ? "yes" : "no") << std::endl;
+    std::cout << std::endl;
 
-    auto sum = xla::Add(a, b);
-    auto result = xla::Mul(sum, c);
+    // Create a tuple shape
+    xla::Shape tuple_shape = xla::ShapeUtil::MakeTupleShape({matrix_shape, scalar_shape});
+    std::cout << "Created Tuple Shape with 2 elements" << std::endl;
+    std::cout << "  Is tuple: " << (tuple_shape.IsTuple() ? "yes" : "no") << std::endl;
+    std::cout << std::endl;
 
-    std::cout << "XLA computation built successfully!" << std::endl;
-    */
-
-    std::cout << "\nTo use OpenXLA:" << std::endl;
-    std::cout << "1. Build OpenXLA with Bazel (see scripts/build_openxla.sh)" << std::endl;
-    std::cout << "2. Set OPENXLA_ROOT to point to your OpenXLA directory" << std::endl;
-    std::cout << "3. Uncomment the XLA includes and code above" << std::endl;
+    std::cout << "OpenXLA integration with CMake successful!" << std::endl;
 
     return 0;
 }

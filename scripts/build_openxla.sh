@@ -18,8 +18,9 @@ OPENXLA_DIR="${THIRD_PARTY_DIR}/openxla"
 
 # Bazel build options
 BAZEL_BUILD_OPTS=(
-    "--config=opt"
+    "-c" "opt"
     "--cxxopt=-std=c++17"
+    "--config=clang_local"
 )
 
 # Platform-specific settings
